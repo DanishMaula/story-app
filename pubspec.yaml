@@ -21,10 +21,21 @@ dependencies:
   shared_preferences: ^2.5.5
   intl:
   flutter_cache_manager: ^3.4.1
+  geocoding: ^4.0.0
+  location: ^8.0.1
+  google_maps_flutter: ^2.16.0
+
+  json_annotation: ^4.11.0
+  freezed_annotation: ^3.1.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
+
+  build_runner: ^2.13.1
+  json_serializable: ^6.13.1
+  freezed: ^3.2.5
+
   flutter_lints: ^6.0.0
 
 flutter:

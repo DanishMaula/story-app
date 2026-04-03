@@ -1,16 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:story_app/common.dart';
-import 'package:story_app/data/api/http_service.dart';
-import 'package:story_app/data/local/auth_service.dart';
-import 'package:story_app/providers/add_story/add_story_provider.dart';
-import 'package:story_app/providers/auth/auth_provider.dart';
-import 'package:story_app/providers/detail/story_detail_provider.dart';
-import 'package:story_app/providers/home/story_list_provider.dart';
-import 'package:story_app/providers/localization/localization_provider.dart';
-import 'package:story_app/routes/route_information_parser.dart';
-import 'package:story_app/routes/router_delegate.dart';
-import 'package:story_app/style/theme/story_theme.dart';
+import 'package:story_app/features/story/data/remote/story_service.dart';
+import 'package:story_app/features/auth/data/local/auth_local_service.dart';
+import 'package:story_app/features/auth/data/remote/auth_service.dart';
+import 'package:story_app/features/story/presentation/provider/add_story_provider.dart';
+import 'package:story_app/features/auth/presentation/provider/auth_provider.dart';
+import 'package:story_app/features/story/presentation/provider/story_detail_provider.dart';
+import 'package:story_app/features/story/presentation/provider/story_list_provider.dart';
+import 'package:story_app/config/localization/provider/localization_provider.dart';
+import 'package:story_app/config/routes/route_information_parser.dart';
+import 'package:story_app/config/routes/router_delegate.dart';
+import 'package:story_app/config/style/theme/story_theme.dart';
 
 void main() {
   runApp(MainApp());
@@ -19,9 +20,11 @@ void main() {
 class MainApp extends StatelessWidget {
   MainApp({super.key});
 
-  final AuthService _authService = AuthService();
-  final HttpService _httpService = HttpService();
-  late final MyRouterDelegate _routerDelegate = MyRouterDelegate(_authService);
+  final AuthLocalService _authLocalService = AuthLocalService();
+  final StoryService _storyService = StoryService();
+  late final MyRouterDelegate _routerDelegate = MyRouterDelegate(
+    _authLocalService,
+  );
   final MyRouteInformationParser _routeInformationParser =
       MyRouteInformationParser();
 
@@ -29,30 +32,31 @@ class MainApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
-        Provider<AuthService>(create: (_) => _authService),
-        Provider<HttpService>(create: (_) => _httpService),
+        Provider<AuthLocalService>(create: (_) => _authLocalService),
+        Provider<AuthService>(create: (_) => AuthService()),
+        Provider<StoryService>(create: (_) => _storyService),
         ChangeNotifierProvider(
           create: (context) => AuthProvider(
-            context.read<AuthService>(),
-            httpService: context.read<HttpService>(),
+            context.read<AuthLocalService>(),
+            authService: context.read<AuthService>(),
           ),
         ),
         ChangeNotifierProvider(
           create: (context) => StoryListProvider(
-            context.read<HttpService>(),
-            context.read<AuthService>(),
+            context.read<StoryService>(),
+            context.read<AuthLocalService>(),
           ),
         ),
         ChangeNotifierProvider(
           create: (context) => StoryDetailProvider(
-            context.read<HttpService>(),
-            context.read<AuthService>(),
+            context.read<StoryService>(),
+            context.read<AuthLocalService>(),
           ),
         ),
         ChangeNotifierProvider(
           create: (context) => AddStoryProvider(
-            context.read<HttpService>(),
-            context.read<AuthService>(),
+            context.read<StoryService>(),
+            context.read<AuthLocalService>(),
           ),
         ),
         ChangeNotifierProvider(create: (context) => LocalizationProvider()),

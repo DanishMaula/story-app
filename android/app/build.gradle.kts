@@ -37,6 +37,20 @@ android {
             signingConfig = signingConfigs.getByName("debug")
         }
     }
+
+    flavorDimensions.add("version")
+    productFlavors {
+        create("free") {
+            dimension = "version"
+            applicationIdSuffix = ".free"
+            manifestPlaceholders["appName"] = "Story App"
+        }
+        create("paid") {
+            dimension = "version"
+            applicationIdSuffix = ".pro"
+            manifestPlaceholders["appName"] = "Story App Pro"
+        }
+    }
 }
 
 flutter {

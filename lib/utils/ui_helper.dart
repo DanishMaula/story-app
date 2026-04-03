@@ -57,6 +57,9 @@ String parseErrorMessage(dynamic error) {
     if (error.osError?.message.contains('Name or service not known') ?? false) {
       return 'noInternetConnection';
     }
+    if (error.osError?.message.contains('Host lookup failed') ?? false) {
+      return 'noInternetConnection';
+    }
     if (error.osError?.message.contains('Connection refused') ?? false) {
       return 'serverError';
     }
@@ -72,7 +75,8 @@ String parseErrorMessage(dynamic error) {
   if (errorString.contains('socket') ||
       errorString.contains('connection') ||
       errorString.contains('network') ||
-      errorString.contains('host lookup')) {
+      errorString.contains('host lookup') ||
+      errorString.contains('failed host lookup')) {
     return 'noInternetConnection';
   }
 

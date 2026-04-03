@@ -1,0 +1,47 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Story App - Free",
+            "request": "launch",
+            "type": "dart",
+            "program": "lib/main_free.dart",
+            "args": [
+                "--flavor",
+                "free"
+            ]
+        },
+        {
+            "name": "Story App - Pro",
+            "request": "launch",
+            "type": "dart",
+            "program": "lib/main_paid.dart",
+            "args": [
+                "--flavor",
+                "paid"
+            ]
+        },
+        {
+            "name": "Story App - Free (Release)",
+            "request": "launch",
+            "type": "dart",
+            "program": "lib/main_free.dart",
+            "args": [
+                "--release",
+                "--flavor",
+                "free"
+            ]
+        },
+        {
+            "name": "Story App - Pro (Release)",
+            "request": "launch",
+            "type": "dart",
+            "program": "lib/main_paid.dart",
+            "args": [
+                "--release",
+                "--flavor",
+                "paid"
+            ]
+        }
+    ]
+}
